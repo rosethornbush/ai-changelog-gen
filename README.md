@@ -1,8 +1,15 @@
-# ai changelog generator
+# AI Changelog Generator
 
-paste a github repo, pick a date range, get a changelog. publish it and share the url.
+Paste a GitHub repo, pick a date range, get a changelog. Publish it and share the URL.
 
-## setup
+## How It Works
+
+- **Date presets** (today, past 3/7/14/30 days) because "what shipped this week" is the common case.
+- **Editable output** — you can edit the AI-generated changelog before publishing, because it's not always right.
+- **Publishable URLs** — publishing creates a shareable page at `/{id}`. The URL is the deliverable, not a copy-paste box.
+- **Context for readers** — the public page shows the repo owner's avatar and a link back to GitHub, so readers know what they're looking at.
+
+## Setup
 
 ```bash
 cp .env.example .env.local
@@ -11,34 +18,21 @@ pnpm drizzle-kit push
 pnpm dev
 ```
 
-### env
+### Environment Variables
 
-| variable             | required | description                                  |
+| Variable             | Required | Description                                  |
 | -------------------- | -------- | -------------------------------------------- |
-| `OPENROUTER_API_KEY` | yes      | from [openrouter.ai](https://openrouter.ai)  |
-| `GH_AUTH_TOKEN`      | no       | github pat, helps with rate limits           |
-| `TURSO_DATABASE_URL` | yes      | defaults to `file:local.db` for local sqlite |
+| `OPENROUTER_API_KEY` | Yes      | From [openrouter.ai](https://openrouter.ai)  |
+| `GH_AUTH_TOKEN`      | No       | GitHub PAT, helps with rate limits           |
+| `TURSO_DATABASE_URL` | Yes      | Defaults to `file:local.db` for local SQLite |
 
-## why these tools
+## Why These Tools
 
-**openrouter + gemma 4**: no vendor lock in, gemma 4 follows instructions well and outputs clean markdown.
+- **OpenRouter + Gemma 4**: no vendor lock-in; Gemma 4 follows instructions well and outputs clean markdown.
+- **Turso**: `file:local.db` just works locally; swap to hosted Turso in production without changing code.
+- **Drizzle**: type-safe, lightweight, migrations as code.
+- **MDX**: AI output renders as styled prose immediately, and you can override components for headings and code blocks.
 
-**turso**: `file:local.db` just works locally, swap to hosted turso in prod without changing code.
+## AI Tools Used
 
-**drizzle**: type safe, lightweight, migrations as code.
-
-**mdx**: ai output renders as styled prose immediately, can override components for headings and code blocks.
-
-## how it works
-
-date presets (today, past 3/7/14/30 days) because "what shipped this week" is the common case.
-
-you can edit the ai output before publishing because it's not always right.
-
-publishing creates a shareable url at `/{id}`. the url is the deliverable, not a copy paste box.
-
-public page shows the repo owner avatar and a link to github so readers know what they're looking at.
-
-## ai tools used
-
-claude helped write the prompts in `lib/ai.ts`.
+Claude helped write the prompts in `lib/ai.ts`.
